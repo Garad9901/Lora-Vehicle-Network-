@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AI-Driven Cooperative V2V ADAS Dashboard"
+version = "1.0.0"
+id = "artifacts/v2v-adas"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23344
+
+[services.development]
+run = "pnpm --filter @workspace/v2v-adas run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/v2v-adas", "run", "build" ]
+publicDir = "artifacts/v2v-adas/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23344"
+BASE_PATH = "/"
