@@ -1,0 +1,11 @@
+{
+  "buildCommand": "pnpm --filter @workspace/v2v-adas run build",
+  "outputDirectory": "artifacts/v2v-adas/dist/public",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
